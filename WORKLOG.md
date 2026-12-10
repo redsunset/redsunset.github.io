@@ -9,7 +9,8 @@
 - **저장소**: [`redsunset/redsunset.github.io`](https://github.com/redsunset/redsunset.github.io)
 - **브랜치**: `main`
 - **주요 파일**:
-  - `index.html`: **"한밤의 연대기 | GitHub Pages"** 테마의 랜딩 페이지 (태양샘 일식 & 룬 마법진, 빛/공허 파티클 캔버스, 공허 폭주 모드 토글, 3단 포털 카드 구성)
+  - `index.html`: **redsunset Developer Hub** 메인 페이지 (모던 다크/라이트 개발자 허브, 프로젝트·아카이브·WoW 공략 서고 연결)
+  - `og-image.jpg`: SNS 공유용 Open Graph 배너 이미지 (`1344×756`)
   - `WORKLOG.md`: 프로젝트 진행 히스토리 및 대화 핵심 요약 문서
   - `docs/archive/README.md`: 오래된 작업 기록 보관 아카이브 인덱스
   - `AGENTS.md`: AI 에이전트 작업 규칙 (WORKLOG.md 업데이트 및 아카이브 기준 포함)
@@ -39,9 +40,11 @@
    - 대화 핵심 내용과 작업 이력을 정리한 `WORKLOG.md` 단일 파일 생성 및 커밋·푸시(`3680c23`).
    - 토큰 효율을 고려해 매 턴 자동 기록 대신, 의미 있는 작업·커밋 전에 업데이트 여부를 제안하는 절충안을 `AGENTS.md` 프로젝트 규칙으로 등록.
    - 오래된 기록 분리 보관용 `docs/archive/README.md` 아카이브 구조 추가 및 규칙 반영.
-5. **사이트 구조 분리 및 메인 페이지 업데이트**
-   - `redsunset.github.io`는 메인/개발 허브로 유지하고, WoW 공략 전용 저장소 [`redsunset/wow-chronicles`](https://github.com/redsunset/wow-chronicles)를 별도 생성해 GitHub Pages(`https://redsunset.github.io/wow-chronicles/`) 활성화 완료.
-   - `index.html` 푸터 저작권 이름을 `redsunset`으로 수정하고, 3번째 포털 카드를 `WoW 공략 서고` 링크로 연결.
+5. **사이트 구조 분리 및 메인 페이지 개편**
+   - `redsunset.github.io`는 메인/개발 허브로 유지하고, WoW 공략 전용 저장소 [`redsunset/wow-chronicles`](https://github.com/redsunset/wow-chronicles)를 별도 생성해 GitHub Pages(`https://redsunset.github.io/wow-chronicles/`) 활성화 완료(`2b2dd57`).
+   - `index.html`을 모던 다크/라이트 개발자 허브 디자인으로 전면 개편하고, 모든 허브 카드(`주요 프로젝트`, `WoW 공략 서고`, `작업 기록`)에 실제 링크 연결.
+   - 두 저장소 모두 SVG 파비콘, 모바일 터치·여백·성능 최적화, 전용 OG 배너(`og-image.jpg`) 및 Open Graph / Twitter Card / Canonical 메타 태그 적용.
+   - `wow-chronicles`에도 독립된 `WORKLOG.md` · `AGENTS.md` · `docs/archive/` 체계를 분리 구축.
 
 ---
 
@@ -66,7 +69,7 @@
 - [x] `WORKLOG.md` 및 `AGENTS.md` 커밋 및 원격 저장소(`origin/main`) 푸시
 - [x] `docs/archive/` 아카이브 구조 생성 및 `AGENTS.md` 반영
 - [x] `redsunset/wow-chronicles` 별도 저장소 생성·GitHub Pages 배포 및 메인 포털 연결
-- [ ] `index.html` 내 남은 플레이스홀더 영역 업데이트
-  - [x] 하단 푸터 저작권 문구 (`YOUR NAME` → `redsunset`)
-  - [ ] 남은 포털 카드(`모험가 소개`, `주요 프로젝트`) 링크 및 세부 페이지 연결
+- [x] 메인 `index.html` 모던 개발자 허브 디자인 개편 및 전 카드 링크 연결
+- [x] 파비콘, 모바일 UX, SNS 공유(OG 이미지·메타 태그) 최적화
 - [ ] `wow-chronicles` 하위 공략 페이지(직업별 공략, PvE 컨텐츠, 애드온·팁) 구조 확장
+- [ ] 추후 필요 시 `redsunset.github.io`에 별도 개발 일지(`devlog/`) 페이지 추가 검토
