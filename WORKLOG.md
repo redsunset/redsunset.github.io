@@ -47,8 +47,7 @@
    - `wow-chronicles`에도 독립된 `WORKLOG.md` · `AGENTS.md` · `docs/archive/` 체계를 분리 구축.
 6. **CLI 멀티 워크스페이스 및 `/browser` MCP 환경 구축**
    - `agy` 실행 시 `redsunset.github.io`와 `wow-chronicles` 두 저장소를 함께 열 수 있도록 `--add-dir` / `/add-dir` 및 셸 함수 자동 연결 방식 정리.
-   - Wowhead·Archon 등 봇 차단 사이트의 최신 데이터를 에이전트가 직접 검증할 수 있도록 WSL2에 Node.js + Chrome + `chrome_devtools` MCP(`chrome-devtools-mcp`) 환경 구성 완료.
-   - `wow-chronicles` 화염 마법사(`retail/classes/mage/index.html`) 추천 특성 코드 3종을 검증된 최신 문자열로 교체·배포.
+   - 최신 데이터를 에이전트가 직접 검증할 수 있도록 WSL2에 Node.js + Chrome + `chrome_devtools` MCP(`chrome-devtools-mcp`) 환경 구성 완료.
 
 ---
 
@@ -79,5 +78,4 @@
 - [x] 메인 `index.html` 모던 개발자 허브 디자인 개편 및 전 카드 링크 연결
 - [x] 파비콘, 모바일 UX, SNS 공유(OG 이미지·메타 태그) 최적화
 - [x] CLI 멀티 워크스페이스 및 WSL2 `/browser` (`chrome_devtools` MCP) 환경 구축
-- [ ] `agy` 재시작 후 `/browser`로 `wow-chronicles` 비전·냉기 마법사 특성 코드 검증 및 추가 공략 확장
 - [ ] 추후 필요 시 `redsunset.github.io`에 별도 개발 일지(`devlog/`) 페이지 추가 검토
