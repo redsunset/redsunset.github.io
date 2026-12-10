@@ -45,6 +45,10 @@
    - `index.html`을 모던 다크/라이트 개발자 허브 디자인으로 전면 개편하고, 모든 허브 카드(`주요 프로젝트`, `WoW 공략 서고`, `작업 기록`)에 실제 링크 연결.
    - 두 저장소 모두 SVG 파비콘, 모바일 터치·여백·성능 최적화, 전용 OG 배너(`og-image.jpg`) 및 Open Graph / Twitter Card / Canonical 메타 태그 적용.
    - `wow-chronicles`에도 독립된 `WORKLOG.md` · `AGENTS.md` · `docs/archive/` 체계를 분리 구축.
+6. **CLI 멀티 워크스페이스 및 `/browser` MCP 환경 구축**
+   - `agy` 실행 시 `redsunset.github.io`와 `wow-chronicles` 두 저장소를 함께 열 수 있도록 `--add-dir` / `/add-dir` 및 셸 함수 자동 연결 방식 정리.
+   - Wowhead·Archon 등 봇 차단 사이트의 최신 데이터를 에이전트가 직접 검증할 수 있도록 WSL2에 Node.js + Chrome + `chrome_devtools` MCP(`chrome-devtools-mcp`) 환경 구성 완료.
+   - `wow-chronicles` 화염 마법사(`retail/classes/mage/index.html`) 추천 특성 코드 3종을 검증된 최신 문자열로 교체·배포.
 
 ---
 
@@ -61,6 +65,9 @@
 - **문서 관리 원칙** (`AGENTS.md` 등록 완료):
   - 당분간 `WORKLOG.md` 단일 파일로 유지하고, 문서가 200~300줄 이상 커지면 오래된 기록을 [`docs/archive/`](docs/archive/README.md)로 분리.
   - 매 턴 자동 누적 대신, 의미 있는 변경을 커밋·푸시하기 전에 업데이트 여부를 먼저 확인하고 결론·변경 파일·다음 할 일 위주로 간결하게 기록.
+- **CLI 작업 환경 (WSL2)**:
+  - **멀티 워크스페이스**: `agy --add-dir` / `/add-dir` 또는 `~/.bashrc` 셸 함수로 `redsunset.github.io` ↔ `wow-chronicles` 자동 동시 연결.
+  - **브라우저 에이전트 (`/browser`)**: WSL2에 Node.js + Chrome 설치 및 `agy mcp add chrome_devtools -- npx -y chrome-devtools-mcp@latest` 등록 완료 (`agy` 재시작 후 활성화).
 
 ---
 
@@ -71,5 +78,6 @@
 - [x] `redsunset/wow-chronicles` 별도 저장소 생성·GitHub Pages 배포 및 메인 포털 연결
 - [x] 메인 `index.html` 모던 개발자 허브 디자인 개편 및 전 카드 링크 연결
 - [x] 파비콘, 모바일 UX, SNS 공유(OG 이미지·메타 태그) 최적화
-- [ ] `wow-chronicles` 하위 공략 페이지(직업별 공략, PvE 컨텐츠, 애드온·팁) 구조 확장
+- [x] CLI 멀티 워크스페이스 및 WSL2 `/browser` (`chrome_devtools` MCP) 환경 구축
+- [ ] `agy` 재시작 후 `/browser`로 `wow-chronicles` 비전·냉기 마법사 특성 코드 검증 및 추가 공략 확장
 - [ ] 추후 필요 시 `redsunset.github.io`에 별도 개발 일지(`devlog/`) 페이지 추가 검토
