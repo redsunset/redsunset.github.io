@@ -49,6 +49,17 @@
    - `agy` 실행 시 `redsunset.github.io`와 `wow-chronicles` 두 저장소를 함께 열 수 있도록 `--add-dir` / `/add-dir` 및 셸 함수 자동 연결 방식 정리.
    - 최신 데이터를 에이전트가 직접 검증할 수 있도록 WSL2에 Node.js + Chrome + `chrome_devtools` MCP(`chrome-devtools-mcp`) 환경 구성 완료.
 
+### Phase 3. 아키텍처 패턴 학습 및 사이트 구조 검토 (`2026-12-14`)
+- **MVC vs MVVM 비교 학습**:
+  - **MVC**: Controller가 입력을 받아 Model을 갱신하고 View를 직접 지정. 단순하고 직관적이나 규모가 커지면 Controller가 비대해지고 테스트가 어려워짐.
+  - **MVVM**: ViewModel과 데이터 바인딩/상태 관찰로 View를 자동 갱신. View와 로직 결합도가 낮아 단위 테스트에 유리하지만, 단순 프로젝트에서는 보일러플레이트·설계 부담(오버엔지니어링)이 될 수 있음.
+- **두 사이트 적용 결론**:
+  - `redsunset.github.io`: 관리할 UI 상태가 거의 없으므로 MVC/MVVM을 도입하지 않고 **현재의 단순 정적 HTML/CSS + 최소 Vanilla JS 구조 유지**.
+  - `wow-chronicles`: 현재는 **데이터 분리(`data/*.js`) 기반 정적 구조 유지**. 추후 Forever/Classic 공략 및 복잡한 인터랙션이 커지면 **MVVM 계열(Vue/Svelte) 또는 Astro**로 전환 검토.
+- **Vue 3 MVVM 학습 일지 (`dev-study-log`) 신규 구축 및 허브 연결**:
+  - 별도 저장소 [`redsunset/dev-study-log`](https://github.com/redsunset/dev-study-log) 생성(Vue 3 + TypeScript + Vite MVVM 구조, 마크다운 일지·검색/필터/통계·SVG 시각적 사용 가이드 탭·GitHub Actions 자동 배포).
+  - `redsunset.github.io/index.html` 메인 허브를 2×2 카드 그리드로 개편하고 `개발 학습 일지(/dev-study-log)` 링크 연결 완료.
+
 ---
 
 ## 3. 대화 핵심 정리
@@ -67,6 +78,9 @@
 - **CLI 작업 환경 (WSL2)**:
   - **멀티 워크스페이스**: `agy --add-dir` / `/add-dir` 또는 `~/.bashrc` 셸 함수로 `redsunset.github.io` ↔ `wow-chronicles` 자동 동시 연결.
   - **브라우저 에이전트 (`/browser`)**: WSL2에 Node.js + Chrome 설치 및 `agy mcp add chrome_devtools -- npx -y chrome-devtools-mcp@latest` 등록 완료 (`agy` 재시작 후 활성화).
+- **아키텍처 방향 결정 (`2026-12-14`)**:
+  - 정적 GitHub Pages 특성상 전통적 서버 MVC는 부적합하며, 단순 프로젝트에 MVVM을 억지 적용하지 않음.
+  - `redsunset.github.io`는 현 정적 구조 유지(필요 시 SSG), `wow-chronicles`는 현 데이터 분리 구조 유지 후 확장 시 MVVM 계열/Astro 검토.
 
 ---
 
@@ -78,4 +92,4 @@
 - [x] 메인 `index.html` 모던 개발자 허브 디자인 개편 및 전 카드 링크 연결
 - [x] 파비콘, 모바일 UX, SNS 공유(OG 이미지·메타 태그) 최적화
 - [x] CLI 멀티 워크스페이스 및 WSL2 `/browser` (`chrome_devtools` MCP) 환경 구축
-- [ ] 추후 필요 시 `redsunset.github.io`에 별도 개발 일지(`devlog/`) 페이지 추가 검토
+- [x] Vue 3 MVVM 개발 학습 일지(`redsunset/dev-study-log`) 구축·GitHub Pages 배포 및 메인 허브 연결
