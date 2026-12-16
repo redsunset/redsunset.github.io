@@ -60,6 +60,11 @@
   - 별도 저장소 [`redsunset/dev-study-log`](https://github.com/redsunset/dev-study-log) 생성(Vue 3 + TypeScript + Vite MVVM 구조, 마크다운 일지·검색/필터/통계·SVG 시각적 사용 가이드 탭·GitHub Actions 자동 배포).
   - `redsunset.github.io/index.html` 메인 허브를 2×2 카드 그리드로 개편하고 `개발 학습 일지(/dev-study-log)` 링크 연결 완료.
 
+### Phase 4. WoW 증강 체스 (`wow-augment-chess`) 허브 연결 (`2026-12-16`)
+- **결론**: React + TypeScript + Vite 기반 PvE 로그라이크 증강 체스 [`redsunset/wow-augment-chess`](https://github.com/redsunset/wow-augment-chess)를 독립 저장소로 생성·GitHub Pages 배포(`https://redsunset.github.io/wow-augment-chess/`)하고, 메인 허브에 바로가기 버튼 및 프로젝트 카드 추가.
+- **변경 파일**: `index.html`, `docs/WORKLOG.md`
+- **다음 할 일**: 게임 플레이 테스트 및 추가 보스·증강 확장 시 허브 설명 업데이트.
+
 ---
 
 ## 3. 대화 핵심 정리
@@ -93,3 +98,4 @@
 - [x] 파비콘, 모바일 UX, SNS 공유(OG 이미지·메타 태그) 최적화
 - [x] CLI 멀티 워크스페이스 및 WSL2 `/browser` (`chrome_devtools` MCP) 환경 구축
 - [x] Vue 3 MVVM 개발 학습 일지(`redsunset/dev-study-log`) 구축·GitHub Pages 배포 및 메인 허브 연결
+- [x] WoW 증강 체스(`redsunset/wow-augment-chess`) 구축·GitHub Pages 배포 및 메인 허브 연결

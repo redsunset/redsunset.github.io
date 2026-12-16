@@ -11,471 +11,22 @@
   <meta property="og:title" content="redsunset | Developer Hub" />
   <meta property="og:description" content="만들고, 정리하고, 기록하는 redsunset의 개발 허브 및 프로젝트 아카이브." />
   <meta property="og:url" content="https://redsunset.github.io/" />
-  <meta property="og:image" content="https://redsunset.github.io/og-image.jpg" />
+  <meta property="og:image" content="https://redsunset.github.io/assets/images/og-image.jpg" />
   <meta property="og:image:width" content="1344" />
   <meta property="og:image:height" content="756" />
   <meta property="og:image:alt" content="redsunset Developer Hub & Archive" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="redsunset | Developer Hub" />
   <meta name="twitter:description" content="만들고, 정리하고, 기록하는 redsunset의 개발 허브 및 프로젝트 아카이브." />
-  <meta name="twitter:image" content="https://redsunset.github.io/og-image.jpg" />
+  <meta name="twitter:image" content="https://redsunset.github.io/assets/images/og-image.jpg" />
   <link rel="canonical" href="https://redsunset.github.io/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090d16'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%2338bdf8'%3E%3E_%3C/text%3E%3C/svg%3E" />
   <title>redsunset | Developer Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #090d16;
-      --bg-elevated: #111827;
-      --bg-card: rgba(17, 24, 39, 0.72);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-hover: rgba(96, 165, 250, 0.45);
-      --text: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --wow-accent: #c084fc;
-      --wow-soft: rgba(192, 132, 252, 0.14);
-      --grid-line: rgba(148, 163, 184, 0.05);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    html[data-theme="light"] {
-      --bg: #f8fafc;
-      --bg-elevated: #ffffff;
-      --bg-card: rgba(255, 255, 255, 0.85);
-      --border: rgba(15, 23, 42, 0.1);
-      --border-hover: rgba(2, 132, 199, 0.45);
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #0284c7;
-      --accent-soft: rgba(2, 132, 199, 0.1);
-      --wow-accent: #7e22ce;
-      --wow-soft: rgba(126, 34, 206, 0.1);
-      --grid-line: rgba(15, 23, 42, 0.04);
-      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 18% 12%, var(--accent-soft), transparent 36%),
-        radial-gradient(circle at 85% 18%, var(--wow-soft), transparent 32%),
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: auto, auto, 48px 48px, 48px 48px;
-      color: var(--text);
-      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    .wrapper {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header / Nav */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-
-    .brand span {
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .nav-links a {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    .theme-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 8px 14px;
-      min-height: 38px;
-      border-radius: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: all 0.2s ease;
-    }
-
-    .theme-btn:hover {
-      border-color: var(--border-hover);
-      color: var(--text);
-    }
-
-    /* Main */
-    main {
-      flex: 1;
-      padding: 72px 0 84px;
-    }
-
-    /* Hero */
-    .hero {
-      max-width: 720px;
-      margin-bottom: 64px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-      color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 500;
-      margin-bottom: 20px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 4.8vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      margin-bottom: 18px;
-    }
-
-    .hero-desc {
-      font-size: 1.05rem;
-      color: var(--text-secondary);
-      line-height: 1.75;
-      margin-bottom: 28px;
-      word-break: keep-all;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      text-decoration: none;
-      touch-action: manipulation;
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #082f49;
-    }
-
-    html[data-theme="light"] .btn-primary {
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      transform: translateY(-1px);
-      border-color: var(--border-hover);
-    }
-
-    /* Section Header */
-    .section-block {
-      margin-bottom: 56px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .section-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .section-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Cards Grid */
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      padding: 24px;
-      border-radius: 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      text-decoration: none;
-      color: inherit;
-      backdrop-filter: blur(8px);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-hover);
-      box-shadow: var(--shadow);
-    }
-
-    .card.featured-wow:hover {
-      border-color: color-mix(in srgb, var(--wow-accent) 60%, transparent);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .badge.wow {
-      background: var(--wow-soft);
-      color: var(--wow-accent);
-    }
-
-    .card-arrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .card:hover .card-arrow {
-      transform: translate(2px, -2px);
-      color: var(--text);
-    }
-
-    .card h3 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      letter-spacing: -0.01em;
-    }
-
-    .card p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-      word-break: keep-all;
-      flex: 1;
-    }
-
-    .card-meta {
-      margin-top: 18px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    /* Focus Strip */
-    .focus-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .focus-item {
-      padding: 18px 20px;
-      border-radius: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-    }
-
-    .focus-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .focus-text {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      word-break: keep-all;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 18px;
-    }
-
-    .footer-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--text);
-    }
-
-    @media (max-width: 780px) {
-      .wrapper {
-        padding: 0 18px;
-      }
-      main {
-        padding: 40px 0 56px;
-      }
-      .hero {
-        margin-bottom: 44px;
-      }
-      .card-grid,
-      .focus-grid {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        gap: 12px;
-      }
-      .nav-links a[href="#focus"] {
-        display: none;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .nav-inner {
-        height: 58px;
-      }
-      .nav-links a[href="#projects"] {
-        display: none;
-      }
-      .hero-actions {
-        flex-direction: column;
-      }
-      .hero-actions .btn {
-        width: 100%;
-      }
-      .card {
-        padding: 20px;
-      }
-      footer {
-        padding-bottom: calc(24px + env(safe-area-inset-bottom));
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
 
@@ -504,6 +55,7 @@
       </p>
       <div class="hero-actions">
         <a href="https://github.com/redsunset" target="_blank" rel="noopener" class="btn btn-primary">GitHub 프로필 ↗</a>
+        <a href="https://redsunset.github.io/wow-augment-chess/" class="btn btn-secondary">아제로스 갬빗 (증강 체스) ↗</a>
         <a href="https://redsunset.github.io/dev-study-log/" class="btn btn-secondary">개발 학습 일지 ↗</a>
         <a href="https://redsunset.github.io/wow-chronicles/" class="btn btn-secondary">WoW 공략 서고 ↗</a>
       </div>
@@ -512,10 +64,19 @@
     <section class="section-block" id="projects">
       <div class="section-head">
         <h2 class="section-title">Projects &amp; Hubs</h2>
-        <span class="section-sub">04 items</span>
+        <span class="section-sub">05 items</span>
       </div>
 
       <div class="card-grid">
+        <a href="https://redsunset.github.io/wow-augment-chess/" class="card featured-wow">
+          <div class="card-top">
+            <span class="badge wow">REACT · GAME</span>
+            <span class="card-arrow">↗</span>
+          </div>
+          <h3>아제로스 갬빗 (WoW 증강 체스)</h3>
+          <p>얼라이언스·호드 진영과 19종 워크래프트 증강을 조합해 4인의 레이드 보스를 격파하는 PvE 로그라이크 증강 체스입니다.</p>
+          <div class="card-meta">/wow-augment-chess</div>
+        </a>
         <a href="https://redsunset.github.io/dev-study-log/" class="card">
           <div class="card-top">
             <span class="badge">VUE 3 · MVVM</span>
@@ -546,14 +107,14 @@
           <div class="card-meta">/wow-chronicles</div>
         </a>
 
-        <a href="https://github.com/redsunset/redsunset.github.io/blob/main/WORKLOG.md" target="_blank" rel="noopener" class="card">
+        <a href="https://github.com/redsunset/redsunset.github.io/blob/main/docs/WORKLOG.md" target="_blank" rel="noopener" class="card">
           <div class="card-top">
             <span class="badge">LOG</span>
             <span class="card-arrow">↗</span>
           </div>
           <h3>작업 기록 (Worklog)</h3>
           <p>환경 구성, 구조 결정, 업데이트 히스토리와 개발 메모를 간결하게 누적 기록합니다.</p>
-          <div class="card-meta">WORKLOG.md</div>
+          <div class="card-meta">docs/WORKLOG.md</div>
         </a>
       </div>
     </section>
@@ -591,33 +152,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    const html = document.documentElement;
-    const toggleBtn = document.getElementById('themeToggle');
-    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-    const savedTheme = localStorage.getItem('theme');
-
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-      html.setAttribute('data-theme', savedTheme);
-    }
-
-    function syncButtonLabel() {
-      const isDark = html.getAttribute('data-theme') !== 'light';
-      toggleBtn.textContent = isDark ? 'Light' : 'Dark';
-      if (themeColorMeta) {
-        themeColorMeta.setAttribute('content', isDark ? '#090d16' : '#f8fafc');
-      }
-    }
-
-    syncButtonLabel();
-
-    toggleBtn.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      syncButtonLabel();
-    });
-  </script>
 </body>
 </html>
