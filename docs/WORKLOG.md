@@ -65,6 +65,11 @@
 - **변경 파일**: `index.html`, `docs/WORKLOG.md`
 - **다음 할 일**: 게임 플레이 테스트 및 추가 보스·증강 확장 시 허브 설명 업데이트.
 
+### Phase 5. ROFL 내전 보드 (`lol-inhouse-board`) 허브 연결 (`2026-12-17`)
+- **결론**: 100% 브라우저 로컬 LoL `.rofl` 내전/개인 전적 분석기 [`redsunset/lol-inhouse-board`](https://github.com/redsunset/lol-inhouse-board) (`https://redsunset.github.io/lol-inhouse-board/`)를 메인 허브의 히어로 버튼, 프로젝트 카드(`06 items`), 푸터, `README.md` 표에 연결.
+- **변경 파일**: `index.html`, `README.md`, `docs/WORKLOG.md`
+- **다음 할 일**: 신규 프로젝트 추가 또는 주요 기능 개편 시 허브 카드 최신화.
+
 ---
 
 ## 3. 대화 핵심 정리
